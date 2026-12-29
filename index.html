@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aqua Book — Living Current Margin · beta-05</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#06333B;color:#06333B}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:252px 1fr 330px;min-height:100vh}
+/* SPINE */
+.spine{background:linear-gradient(180deg,#06333B,#0A5563);color:#FBFAF6;padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:11px;align-items:center}.logo b{font-family:Fraunces,serif;font-size:23px;letter-spacing:.2px}.logo small{display:block;font-family:Inter;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9FE8DC;font-weight:700}
+.org{margin:24px 0 8px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9FE8DC;font-weight:800}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff14;color:#fff}select option{color:#06333B}
+.proj{display:flex;gap:8px;margin-top:10px}.proj button{flex:1;border:1px solid #ffffff2a;background:transparent;color:#DFF7F2;border-radius:999px;padding:7px 4px;font-size:12px;font-weight:700}.proj button.on{background:#14B8A6;color:#06333B;border-color:#14B8A6}
+.toc{margin-top:26px}.toc h3{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9FE8DC}
+.chap{width:100%;text-align:left;background:transparent;border:0;border-left:2px solid #ffffff22;color:#E8F6F3;padding:11px 10px 11px 14px;margin:2px 0}
+.chap b{display:block;font-family:Fraunces,serif;font-size:17px}.chap span{font-size:11px;opacity:.75}
+.chap.on{border-left-color:#14B8A6;background:linear-gradient(90deg,#14B8A633,transparent)}
+.chap:hover{background:#ffffff10}.spinefoot{margin-top:28px;font-size:11px;line-height:1.6;color:#BFE9E2;border-top:1px solid #ffffff22;padding-top:14px}
+/* SPREAD */
+.stage{padding:26px 28px 40px;background:radial-gradient(700px 300px at 50% -50px,#14B8A633,transparent),#E9F2EF}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:980px;margin:auto}
+.crumb{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#0A5563}
+.pill{background:#fff;border:1px solid #0A556322;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#14B8A6;margin-right:6px}
+.book{max-width:980px;margin:18px auto 0;display:grid;grid-template-columns:1fr 1fr;filter:drop-shadow(0 24px 35px #06333B33)}
+.page{background:#FBFAF6;min-height:640px;padding:38px 40px;position:relative;overflow:hidden}
+.page.left{border-radius:18px 4px 4px 18px;background:linear-gradient(90deg,#FBFAF6 92%,#E7E0D2)}
+.page.right{border-radius:4px 18px 18px 4px;background:linear-gradient(270deg,#FBFAF6 92%,#E7E0D2)}
+.page:before{content:"";position:absolute;inset:auto -20% 24px;height:70px;background:radial-gradient(closest-side,#14B8A622,transparent);border-radius:50%}
+.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#0A9B8A;font-weight:800}
+h1{font-family:Fraunces,serif;font-size:46px;line-height:.98;margin:12px 0 16px}h2{font-family:Fraunces,serif;font-size:28px;margin:8px 0 12px}
+.lede{font-size:17px;line-height:1.65;color:#33565E}.lede:first-letter{font-family:Fraunces,serif;font-size:54px;float:left;line-height:.85;padding:4px 8px 0 0;color:#0A5563}
+p{line-height:1.65;color:#3C5A61}.sync{background:#14B8A61F;border-bottom:2px solid #14B8A6;border-radius:4px;padding:0 3px;font-weight:700;color:#06333B}
+.tag{display:inline-block;background:#06333B;color:#FBFAF6;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;margin:3px 2px}
+.node{border-top:1px solid #06333B18;padding:14px 0}.node b{font-family:Fraunces,serif;font-size:18px}
+.current{width:100%;height:54px;margin:10px 0}.current path{stroke:#14B8A6;stroke-width:2.5;fill:none;stroke-dasharray:7 7;animation:flow 2.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}
+.pageno{position:absolute;bottom:18px;font-size:11px;color:#7A9298;font-weight:700}.left .pageno{left:40px}.right .pageno{right:40px}
+.navrow{max-width:980px;margin:16px auto 0;display:flex;justify-content:space-between}
+.navrow button{border:1px solid #0A556333;background:#FBFAF6;border-radius:999px;padding:10px 16px;font-weight:800;color:#0A5563}
+/* MARGIN */
+.margin{background:#FBFAF6;border-left:1px solid #06333B14;padding:22px 20px;height:100vh;position:sticky;top:0;overflow:auto}
+.margin h3{font-family:Fraunces,serif;font-size:21px;margin:4px 0}.sub{font-size:12px;color:#6B858C;line-height:1.5}
+.note{border-left:3px solid #14B8A6;background:#F0F7F4;border-radius:0 12px 12px 0;padding:12px 13px;margin:12px 0;font-size:13px;line-height:1.55}
+.note b{color:#0A5563}.note time{color:#8AA0A5;font-size:11px}
+.sec{margin-top:26px}.sec>h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#0A5563;margin:0 0 10px}
+.artifact{border:1px solid #06333B1A;border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+.artifact label{font-family:ui-monospace,monospace;font-weight:800;color:#0A9B8A;font-size:13px}
+.artifact textarea{width:100%;border:0;resize:vertical;min-height:44px;line-height:1.45;color:#24484F;background:transparent;outline:none;margin-top:6px}
+.artifact footer{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#7A9298}
+.save{border:0;background:#06333B;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:12px}
+.prop{border:1px solid #14B8A655;background:linear-gradient(180deg,#EFFFFB,#fff);border-radius:16px;padding:14px;margin:10px 0}
+.prop b{font-family:Fraunces,serif;font-size:17px}.prop p{font-size:13px;margin:7px 0}.who{font-size:11px;font-weight:800;color:#0A9B8A;letter-spacing:.08em;text-transform:uppercase}
+.actions{display:flex;gap:8px}.approve{flex:1;border:0;background:#14B8A6;color:#06333B;font-weight:800;border-radius:999px;padding:9px}.reject{flex:1;border:1px solid #06333B33;background:#fff;border-radius:999px;padding:9px;font-weight:700}
+.empty{font-size:13px;color:#7A9298;border:1px dashed #06333B2A;border-radius:14px;padding:14px;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#06333B;color:#FBFAF6;padding:12px 18px;border-radius:999px;font-weight:700;font-size:13px;transition:.35s;box-shadow:0 14px 30px #0004;z-index:9}#toast.show{transform:translate(-50%,0)}
+@media(max-width:1100px){.app{grid-template-columns:210px 1fr}.margin{grid-column:1/-1;height:auto;position:static}}
+@media(max-width:720px){.app{grid-template-columns:1fr}.spine{height:auto;position:static}.book{grid-template-columns:1fr}.page{min-height:auto}}
+</style></head><body>
+<div class="app">
+ <aside class="spine">
+  <div class="logo"><svg width="42" height="42" viewBox="0 0 48 48" aria-label="Aqua Book logo"><path d="M24 12C20 8 13 7 6 9v27c7-2 14-1 18 3 4-4 11-5 18-3V9c-7-2-14-1-18 3Z" fill="none" stroke="#FBFAF6" stroke-width="2.5"/><path d="M24 12v27" stroke="#14B8A6" stroke-width="2.5"/><path d="M24 4c3 4 5 6.5 5 9a5 5 0 1 1-10 0c0-2.5 2-5 5-9Z" fill="#14B8A6"/></svg>
+  <div><b>Aqua Book</b><small>Living project book</small></div></div>
+  <div class="org">Organization</div>
+  <select id="orgSel" onchange="setOrg(this.value)"><option>Workstation</option><option>Harbor Labs</option><option>Northwind Studio</option></select>
+  <div class="org">Projects</div><div class="proj" id="projRow"></div>
+  <nav class="toc"><h3>Spine · Chapters</h3><div id="toc"></div></nav>
+  <div class="spinefoot">A hierarchical book that stays alive: pillars → sheets → nodes. Synced artifacts are written once, everywhere.</div>
+ </aside>
+
+ <main class="stage">
+  <div class="top"><div class="crumb" id="crumb"></div><div class="pill"><span class="dot"></span><span id="liveCount"></span> synced places live</div></div>
+  <div class="book">
+   <section class="page left"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="lede" id="lede"></p>
+    <svg class="current" viewBox="0 0 400 54" preserveAspectRatio="none"><path d="M0 30 C70 5,130 52,200 28 S330 4,400 30"/></svg>
+    <p id="body1"></p><div id="tags"></div><div class="pageno" id="pgL"></div></section>
+   <section class="page right"><div class="kicker">Sheets in this pillar</div><h2 id="rightTitle"></h2><div id="nodes"></div>
+    <p>For <span class="sync" data-sync="audience"></span>, the promise is simple: <span class="sync" data-sync="pitch"></span></p>
+    <p id="approvedNote"></p><div class="pageno" id="pgR"></div></section>
+  </div>
+  <div class="navrow"><button onclick="step(-1)">← Previous spread</button><button onclick="step(1)">Next spread →</button></div>
+ </main>
+
+ <aside class="margin">
+  <div class="kicker">The living margin</div><h3>Notes in the current</h3>
+  <p class="sub">Agents and teammates write here first. Nothing enters the book until you approve it.</p>
+  <div id="notes"></div>
+  <section class="sec"><h4>$ Synced artifacts — edit once</h4><div id="artifacts"></div></section>
+  <section class="sec"><h4>⏳ Waiting for you · <span id="propCount"></span></h4><div id="props"></div></section>
+ </aside>
+</div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const sync={pitch:"one living book for the whole project",audience:"small product teams",pricing:"$18 per editor / month"};
+const projects=["Aqua Book","Marina Launch","Atlas CRM"]; let project=projects[0], org="Workstation", idx=0;
+const chapters=[
+ {pillar:"01 · Vision",title:"Why this book exists",lede:"Projects do not die from bad ideas. They die scattered across docs, decks and threads nobody can find again.",body:"Aqua Book gathers the whole project into one hierarchical volume — readable like a book, editable like a database, tended by agents.",tags:["living","hierarchical","agent-ready"],nodes:[["The problem","Knowledge fragments across tools."],["The promise","One route to every decision."],["North star","Open the book, know the project."]]},
+ {pillar:"02 · Product",title:"Sheets, nodes & currents",lede:"Every pillar opens into sheets; every sheet holds nodes an agent can locate by route and edit in place.",body:"Routes read like a table of contents: Project / Product / Onboarding. Humans flip spreads; agents follow the same map.",tags:["routes","templates","A4 sheets"],nodes:[["Book view","Cover, then open spreads."],["Node routes","Locate → edit → instantiate."],["Templates","Repeatable sheets, zero drift."]]},
+ {pillar:"03 · Market",title:"Who reads first",lede:"The first readers are teams whose project knowledge already outgrew their wiki — and who feel it every Monday.",body:"Pricing starts at a single synced line, so the deck, the site and this book can never disagree again.",tags:["wedge","pricing","launch"],nodes:[["Beachhead","Studios of 5–30 people."],["Pricing","See the synced artifact →"],["Launch","Waitlist, then founding teams."]]},
+ {pillar:"04 · Operations",title:"Tended, not maintained",lede:"Agents draft in the margin; humans approve into the book. The current carries changes, people keep the banks.",body:"Every approved proposal lands as a dated margin note first, then becomes part of the spread — an audit trail you can read.",tags:["agents","approval","audit"],nodes:[["Proposals","Waiting for you, always visible."],["Sync","$ artifacts propagate instantly."],["History","Every change keeps its date."]]}];
+let notes=[["Wally · agent","Tightened the Vision lede and linked $pitch into Market.","2h ago"],["Mara · editor","Pricing line still says founding rate — check before launch.","yesterday"]];
+let props=[
+ {id:1,who:"Wally proposes",title:"Add a launch checklist sheet",body:"A dated sheet under Operations with owner, channel and asset per row.",apply:"✓ Added: Launch checklist sheet (Operations)."},
+ {id:2,who:"Wally proposes",title:"Sharpen the audience line",body:"Change $audience to “product teams of 5–30” everywhere it appears.",apply:"✓ $audience sharpened across the book.",syncKey:"audience",syncVal:"product teams of 5–30"},
+ {id:3,who:"Scout proposes",title:"Competitor margin note",body:"Pin a comparison note to Market: wikis store pages, Aqua Book stores routes.",apply:"✓ Competitor note pinned to the margin."}];
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function renderProjects(){$("#projRow").innerHTML=projects.map(p=>`<button class="${p===project?'on':''}" onclick="setProject('${p}')">${p.split(" ")[0]}</button>`).join("")}
+function setProject(p){project=p;renderProjects();render();toast("Opened “"+p+"” in "+org)}
+function setOrg(o){org=o;render();toast("Organization: "+o)}
+function renderToc(){$("#toc").innerHTML=chapters.map((c,i)=>`<button class="chap ${i===idx?'on':''}" onclick="go(${i})"><b>${c.title}</b><span>${c.pillar}</span></button>`).join("")}
+function go(i){idx=(i+chapters.length)%chapters.length;render()}
+function step(d){go(idx+d)}
+function paintSync(){$$("[data-sync]").forEach(el=>el.textContent=sync[el.dataset.sync]);$("#liveCount").textContent=$$("[data-sync]").length}
+function render(){
+ const c=chapters[idx];renderToc();
+ $("#crumb").textContent=org+"  /  "+project+"  /  "+c.pillar;
+ $("#kicker").textContent=c.pillar+" — "+project;$("#title").textContent=c.title;$("#lede").textContent=c.lede;
+ $("#body1").innerHTML=c.body.replace("a single synced line",'a single synced line — <span class="sync" data-sync="pricing"></span>');
+ $("#tags").innerHTML=c.tags.map(t=>`<span class="tag">${t}</span>`).join("");
+ $("#rightTitle").textContent=c.title.split(" ").slice(0,3).join(" ")+"…";
+ $("#nodes").innerHTML=c.nodes.map(n=>`<div class="node"><b>${n[0]}</b><p>${n[1]}</p></div>`).join("");
+ $("#pgL").textContent="p. "+(idx*2+2);$("#pgR").textContent="p. "+(idx*2+3);paintSync();
+}
+function renderNotes(){$("#notes").innerHTML=notes.map(n=>`<div class="note"><b>${n[0]}</b> · <time>${n[2]}</time><br>${n[1]}</div>`).join("")}
+function renderArtifacts(){
+ $("#artifacts").innerHTML=Object.keys(sync).map(k=>`<div class="artifact"><label>$${k}</label>
+ <textarea id="art-${k}">${sync[k]}</textarea>
+ <footer><span>appears in ${$$('[data-sync="'+k+'"]').length||1} place(s) on this spread</span>
+ <button class="save" onclick="saveSync('${k}')">Sync everywhere</button></footer></div>`).join("");
+}
+function saveSync(k){const v=$("#art-"+k).value.trim();if(!v)return;sync[k]=v;paintSync();renderArtifacts();
+ notes.unshift(["You","Edited $"+k+" — propagated to every synced place.","now"]);renderNotes();
+ toast("$"+k+" synced everywhere ✓")}
+function renderProps(){
+ $("#propCount").textContent=props.length;
+ $("#props").innerHTML=props.length?props.map(p=>`<div class="prop"><div class="who">${p.who}</div><b>${p.title}</b><p>${p.body}</p>
+ <div class="actions"><button class="approve" onclick="decide(${p.id},true)">Approve</button>
+ <button class="reject" onclick="decide(${p.id},false)">Reject</button></div></div>`).join("")
+ :`<div class="empty">All caught up. The margin is quiet. 🌊</div>`;
+}
+function decide(id,ok){const p=props.find(x=>x.id===id);props=props.filter(x=>x.id!==id);
+ if(ok){if(p.syncKey){sync[p.syncKey]=p.syncVal;renderArtifacts()}paintSync();
+  $("#approvedNote").innerHTML='<span class="tag">Approved</span> '+p.apply;
+  notes.unshift(["You",p.apply,"now"]);renderNotes();toast("Approved — written into the book ✓")}
+ else toast("Rejected — proposal discarded");
+ renderProps()}
+renderProjects();render();renderNotes();renderArtifacts();renderProps();
+</script></body></html>
